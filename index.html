@@ -1,120 +1,341 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Pricing Engine</title>
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
 <style>
-    body {
-        margin: 0;
-        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Helvetica, Arial, sans-serif;
-        background: #0f0f10;
-        color: #ffffff;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        height: 100vh;
-    }
-    .card {
-        width: 90%;
-        max-width: 420px;
-        background: #1c1c1e;
-        border-radius: 24px;
-        padding: 28px;
-        box-shadow: 0 20px 40px rgba(0,0,0,0.5);
-    }
-    h1 {
-        font-size: 22px;
-        font-weight: 600;
-        margin-bottom: 24px;
-        letter-spacing: 0.5px;
-    }
-    label {
-        font-size: 13px;
-        opacity: 0.6;
-        display: block;
-        margin-bottom: 6px;
-    }
-    input, select {
-        width: 100%;
-        padding: 14px;
-        margin-bottom: 20px;
-        border-radius: 14px;
-        border: none;
-        font-size: 16px;
-        background: #2c2c2e;
-        color: white;
-    }
-    .result {
-        margin-top: 20px;
-        padding: 20px;
-        border-radius: 18px;
-        background: #2c2c2e;
-        text-align: center;
-    }
-    .price {
-        font-size: 34px;
-        font-weight: 700;
-        margin-bottom: 6px;
-    }
-    .meta {
-        font-size: 14px;
-        opacity: 0.7;
-    }
+  :root{
+    --bg:#0b0b0c;
+    --card:#161618;
+    --field:#232325;
+    --field2:#1f1f21;
+    --text:#ffffff;
+    --muted:rgba(255,255,255,.62);
+    --muted2:rgba(255,255,255,.40);
+    --stroke:rgba(255,255,255,.08);
+    --shadow: 0 18px 45px rgba(0,0,0,.55);
+    --radius:22px;
+  }
+
+  *{ box-sizing:border-box; }
+  html,body{ height:100%; }
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",Helvetica,Arial,sans-serif;
+    background: radial-gradient(1200px 800px at 50% -10%, rgba(255,255,255,.07), transparent 55%) , var(--bg);
+    color:var(--text);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding: 20px 16px;
+  }
+
+  .shell{ width: min(430px, 100%); }
+
+  .header{
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    margin: 2px 6px 14px 6px;
+  }
+  .title{
+    font-weight: 650;
+    letter-spacing: .2px;
+    font-size: 20px;
+    margin:0;
+    line-height: 1.1;
+  }
+  .subtitle{
+    margin: 2px 0 0 0;
+    font-size: 12px;
+    color: var(--muted2);
+    letter-spacing: .3px;
+  }
+
+  .card{
+    background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+    border: 1px solid var(--stroke);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow:hidden;
+  }
+
+  .section{ padding: 18px 18px 16px 18px; }
+
+  .grid{
+    display:grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  label{
+    display:block;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: .25px;
+    margin: 0 0 6px 2px;
+  }
+
+  .field{
+    width:100%;
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 16px;
+    padding: 14px 14px;
+    font-size: 16px;
+    color: var(--text);
+    outline:none;
+    -webkit-appearance:none;
+    appearance:none;
+  }
+  .field:focus{
+    border-color: rgba(255,255,255,.16);
+    box-shadow: 0 0 0 4px rgba(255,255,255,.06);
+  }
+  .row2{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .seg-wrap{
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 16px;
+    padding: 4px;
+    display:flex;
+    gap: 4px;
+  }
+  .seg{
+    flex:1;
+    border-radius: 12px;
+    padding: 10px 0;
+    text-align:center;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    user-select:none;
+    cursor:pointer;
+  }
+  .seg.active{
+    background: rgba(255,255,255,.10);
+    color: var(--text);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.10);
+  }
+
+  .result{
+    padding: 16px 18px 18px 18px;
+    border-top: 1px solid rgba(255,255,255,.07);
+    background: rgba(0,0,0,.16);
+  }
+
+  .price{
+    font-size: 34px;
+    font-weight: 750;
+    letter-spacing: -0.4px;
+    line-height: 1.05;
+    margin: 0 0 6px 0;
+  }
+
+  .meta{
+    display:flex;
+    gap: 10px;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+  }
+  .pill{
+    border: 1px solid rgba(255,255,255,.10);
+    background: rgba(255,255,255,.04);
+    border-radius: 999px;
+    padding: 8px 10px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .health{ font-weight: 650; color: rgba(255,255,255,.86); }
+  .health.low{ color: #ffcc66; }
+  .health.ok{ color: rgba(255,255,255,.86); }
+  .health.good{ color: #7dffb2; }
+
+  .footer-note{
+    margin: 12px 6px 0 6px;
+    font-size: 11px;
+    color: var(--muted2);
+    line-height: 1.35;
+  }
+
+  input{ font-size:16px; }
 </style>
 </head>
+
 <body>
-
-<div class="card">
-    <h1>Pricing Engine</h1>
-
-    <label>Cost (£)</label>
-    <input type="number" id="cost" placeholder="Enter cost">
-
-    <label>Calculation Type</label>
-    <select id="type">
-        <option value="margin">Margin %</option>
-        <option value="markup">Markup %</option>
-    </select>
-
-    <label>Target %</label>
-    <input type="number" id="percent" placeholder="Enter percentage">
-
-    <div class="result">
-        <div class="price" id="sellPrice">£0.00</div>
-        <div class="meta" id="details">Profit £0.00 • 0% margin</div>
+  <div class="shell">
+    <div class="header">
+      <div>
+        <p class="title">Pricing Engine</p>
+        <p class="subtitle">Margin &amp; markup check</p>
+      </div>
     </div>
-</div>
+
+    <div class="card">
+      <div class="section">
+        <div class="grid">
+
+          <div class="row2">
+            <div>
+              <label for="cost">Cost (£)</label>
+              <input class="field" id="cost" inputmode="decimal" type="number" step="0.01" placeholder="e.g. 800" />
+            </div>
+
+            <div>
+              <label>Mode</label>
+              <div class="seg-wrap" role="tablist" aria-label="Mode">
+                <div class="seg active" id="segMargin" role="tab" aria-selected="true">Margin</div>
+                <div class="seg" id="segMarkup" role="tab" aria-selected="false">Markup</div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label for="pct">Target (%)</label>
+            <input class="field" id="pct" inputmode="decimal" type="number" step="0.01" placeholder="e.g. 35" />
+          </div>
+
+        </div>
+      </div>
+
+      <div class="result">
+        <div class="price" id="sellPrice">£0.00</div>
+        <div class="meta">
+          <div class="pill" id="profitPill">Profit: £0.00</div>
+          <div class="pill" id="marginPill">Margin: 0.00%</div>
+          <div class="pill"><span class="health ok" id="health">OK</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      Tip: Use <b>Margin</b> when you want profit as a % of sell price. Use <b>Markup</b> when you want profit as a % of cost.
+    </div>
+  </div>
 
 <script>
-function calculate() {
-    const cost = parseFloat(document.getElementById("cost").value) || 0;
-    const percent = parseFloat(document.getElementById("percent").value) || 0;
-    const type = document.getElementById("type").value;
+  let mode = "margin";
+  let animId = null;
+  let lastSell = 0;
+
+  const costEl = document.getElementById("cost");
+  const pctEl  = document.getElementById("pct");
+  const sellEl = document.getElementById("sellPrice");
+  const profitPill = document.getElementById("profitPill");
+  const marginPill = document.getElementById("marginPill");
+  const healthEl = document.getElementById("health");
+
+  const segMargin = document.getElementById("segMargin");
+  const segMarkup = document.getElementById("segMarkup");
+
+  function setMode(m){
+    mode = m;
+    const isMargin = (m === "margin");
+    segMargin.classList.toggle("active", isMargin);
+    segMarkup.classList.toggle("active", !isMargin);
+    segMargin.setAttribute("aria-selected", isMargin ? "true" : "false");
+    segMarkup.setAttribute("aria-selected", !isMargin ? "true" : "false");
+    recalc(true);
+  }
+
+  segMargin.addEventListener("click", ()=>setMode("margin"));
+  segMarkup.addEventListener("click", ()=>setMode("markup"));
+
+  function formatGBP(x){
+    if(!isFinite(x)) return "£0.00";
+    return "£" + x.toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2});
+  }
+
+  function clamp(n, a, b){ return Math.min(Math.max(n, a), b); }
+
+  function animateNumber(from, to){
+    if(animId) cancelAnimationFrame(animId);
+    const start = performance.now();
+    const dur = 360;
+    const delta = to - from;
+
+    function tick(now){
+      const t = clamp((now - start) / dur, 0, 1);
+      const e = 1 - Math.pow(1 - t, 3);
+      const val = from + delta * e;
+      sellEl.textContent = formatGBP(val);
+      if(t < 1){
+        animId = requestAnimationFrame(tick);
+      } else {
+        sellEl.textContent = formatGBP(to);
+        lastSell = to;
+      }
+    }
+    animId = requestAnimationFrame(tick);
+  }
+
+  function recalc(animate=false){
+    const cost = parseFloat(costEl.value);
+    const pct  = parseFloat(pctEl.value);
+
+    const c = isFinite(cost) ? cost : 0;
+    const p = isFinite(pct)  ? pct  : 0;
 
     let sell = 0;
-
-    if (type === "margin") {
-        sell = cost / (1 - percent / 100);
+    if(c <= 0 || p < 0){
+      sell = 0;
+    } else if(mode === "margin"){
+      const denom = 1 - (p/100);
+      sell = (denom <= 0) ? NaN : (c / denom);
     } else {
-        sell = cost * (1 + percent / 100);
+      sell = c * (1 + p/100);
     }
 
-    const profit = sell - cost;
-    const margin = sell ? (profit / sell) * 100 : 0;
+    const profit = isFinite(sell) ? (sell - c) : NaN;
+    const margin = (isFinite(sell) && sell !== 0) ? (profit / sell) * 100 : 0;
 
-    document.getElementById("sellPrice").innerText =
-        "£" + sell.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+    profitPill.textContent = "Profit: " + formatGBP(profit);
+    marginPill.textContent = "Margin: " + (isFinite(margin) ? margin.toFixed(2) : "—") + "%";
 
-    document.getElementById("details").innerText =
-        "Profit £" + profit.toFixed(2) + " • " + margin.toFixed(2) + "% margin";
-}
+    healthEl.classList.remove("low","ok","good");
+    if(!isFinite(margin)){
+      healthEl.textContent = "Check";
+      healthEl.classList.add("ok");
+    } else if(margin < 25){
+      healthEl.textContent = "Low";
+      healthEl.classList.add("low");
+    } else if(margin < 35){
+      healthEl.textContent = "OK";
+      healthEl.classList.add("ok");
+    } else {
+      healthEl.textContent = "Strong";
+      healthEl.classList.add("good");
+    }
 
-document.getElementById("cost").addEventListener("input", calculate);
-document.getElementById("percent").addEventListener("input", calculate);
-document.getElementById("type").addEventListener("change", calculate);
+    if(!isFinite(sell)){
+      sellEl.textContent = "—";
+      lastSell = 0;
+      return;
+    }
+
+    if(animate){
+      animateNumber(lastSell, sell);
+    } else {
+      sellEl.textContent = formatGBP(sell);
+      lastSell = sell;
+    }
+  }
+
+  costEl.addEventListener("input", ()=>recalc(false));
+  pctEl.addEventListener("input", ()=>recalc(false));
+
+  recalc(false);
 </script>
-
 </body>
 </html>
